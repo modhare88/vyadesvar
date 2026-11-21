@@ -13,7 +13,7 @@ of Guhagar around it. It ends with hymns to the god.
 
 ## Read it online
 
-**The best way to read this kāvya is the website: <https://modhare.github.io/vyadesvar/index.html>**
+**The best way to read this kāvya is the website: <https://modhare88.github.io/vyadesvar/index.html>**
 
 The site lets you read the whole poem verse by verse and sarga by sarga:
 start at the library home, pick a sarga, open any verse, and move on with
