@@ -118,6 +118,10 @@ Install once with `pip install -r requirements-e2e.txt && playwright install
 chromium`, then run `make test-e2e`. In CI they run on demand from the
 *Actions → Browser smoke tests* workflow.
 
+## License
+
+Released under the [MIT License](LICENSE): take it, use it, change it. It is provided "as is", without warranty of any kind, so use it at your own risk.
+
 ## Our intent
 
 This work is an act of recollection and digitization: to preserve a
