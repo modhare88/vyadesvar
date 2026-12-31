@@ -121,6 +121,18 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
 @media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
 @media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
 .wrap{overflow-wrap:anywhere}
+/* verse-audio inline */
+/* Verse audio player: native audio + a speed pill matching the page's .langset switch */
+.verse-audio-wrap{display:flex;align-items:center;gap:.7rem;margin:1rem 0 .2rem;flex-wrap:wrap;justify-content:center}
+.verse-audio-wrap audio{flex:1 1 220px;min-width:0;height:36px;accent-color:var(--accent)}
+.verse-speed{display:flex;gap:.15rem;background:var(--accent-soft);border-radius:20px;padding:.2rem;flex:none}
+.verse-speed button{border:0;background:transparent;border-radius:14px;padding:.25rem .65rem;font-size:.8rem;
+  cursor:pointer;color:var(--muted);font-family:inherit;line-height:1.4}
+.verse-speed button:hover{color:var(--accent)}
+.verse-speed button.on{background:var(--card);color:var(--accent);font-weight:bold;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.verse-speed button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.verse-audio-note{text-align:center;font-size:.76rem;line-height:1.5;color:var(--muted);margin:.1rem 0 .6rem}
+.verse-audio-note .lang-mr{margin-top:0}
 </style>
 </head>
 <body data-lang="both">
@@ -141,6 +153,7 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
 <div class="verse-block">
   <div class="deva verse-deva">तेष्वासन् शुद्धसत्त्वा हिमकरदिनकृद्वंशजाः कीर्तिमन्तो<br>रामक्षेत्रे पवित्रे कतिचन नरपाः क्षत्रियास्तीक्ष्णवीर्याः ।<br>सह्याद्रेः सिन्धुगाभिर्व्यवहितविषयास्तन्महानिम्नगाभिः<br>साम्राज्ये लब्धदीक्षाः क्षपितकलिमला भार्गवाराधनेन ॥६॥</div>
   <div class="verse-iast">teṣvāsan śuddhasattvā himakaradinakṛdvaṃśajāḥ kīrtimanto rāmakṣetre pavitre katicana narapāḥ kṣatriyāstīkṣṇavīryāḥ । sahyādreḥ sindhugābhirvyavahitaviṣayāstanmahānimnagābhiḥ sāmrājye labdhadīkṣāḥ kṣapitakalimalā bhārgavārādhanena</div>
+  <!-- verse-audio:start --><audio class="verse-audio" controls preload="none" src="../audio/VY_sarga-09_verse-6.m4a" type="audio/mp4"></audio><!-- verse-audio:end -->
   <div class="verse-vigraha"><div class="lbl">&#x0938;&#x0928;&#x094d;&#x0927;&#x093f;&#x0935;&#x093f;&#x0917;&#x094d;&#x0930;&#x0939; &middot; sandhi-vigraha (word by word)</div><div class="deva">तेषु । आसन् । शुद्ध-सत्त्वाः । हिमकर-दिनकृत्-वंशजाः । कीर्तिमन्तः । रामक्षेत्रे । पवित्रे । कतिचन । नरपाः । क्षत्रियाः । तीक्ष्ण-वीर्याः । सह्याद्रेः । सिन्धुगाभिः । व्यवहित-विषयाः । तत्-महा-निम्नगाभिः । साम्राज्ये । लब्ध-दीक्षाः । क्षपित-कलि-मलाः । भार्गव-आराधनेन ।</div><div class="vig-iast">teṣu । āsan । śuddha-sattvāḥ । himakara-dinakṛt-vaṃśajāḥ । kīrtimantaḥ । rāmakṣetre । pavitre । katicana । narapāḥ । kṣatriyāḥ । tīkṣṇa-vīryāḥ । sahyādreḥ । sindhugābhiḥ । vyavahita-viṣayāḥ । tat-mahā-nimnagābhiḥ । sāmrājye । labdha-dīkṣāḥ । kṣapita-kali-malāḥ । bhārgava-ārādhanena ।</div></div>
   <div class="verse-vigraha"><div class="lbl">&#x0938;&#x0902;&#x0927;&#x0940; &middot; sandhi notes</div><div class="deva">तेषु + आसन् = तेष्वासन् (यण्) · दिनकृत् + वंशजाः = दिनकृद्वंशजाः · कीर्तिमन्तः + राम = कीर्तिमन्तो राम · क्षत्रियाः + तीक्ष्ण = क्षत्रियास्तीक्ष्ण · सिन्धुगाभिः + व्यवहित = सिन्धुगाभिर्व्यवहित · विषयाः + तत् = विषयास्तत् · तत् + महा = तन्महा (अनुनासिक) · भार्गव + आराधनेन = भार्गवाराधनेन</div></div>
   <div class="verse-vigraha"><div class="lbl">&#x0905;&#x0928;&#x094d;&#x0935;&#x092f;&#x0903; &middot; anvaya (prose word order)</div><div class="deva">तेषु (सामन्तेषु) पवित्रे रामक्षेत्रे कतिचन शुद्धसत्त्वाः हिमकरदिनकृद्वंशजाः कीर्तिमन्तः तीक्ष्णवीर्याः क्षत्रियाः नरपाः आसन् — सह्याद्रेः सिन्धुगाभिः तन्महानिम्नगाभिः व्यवहितविषयाः, भार्गवाराधनेन क्षपितकलिमलाः, साम्राज्ये लब्धदीक्षाः ।</div></div>
@@ -305,6 +318,44 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
     var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
     if(b) applyLang(b.getAttribute('data-setlang'));
   });
+})();
+/* Adds a speed pill next to every .verse-audio player. Remembers the choice. */
+(function () {
+  var KEY = "verseAudioRate", speeds = [0.75, 1, 1.25];
+  var saved = parseFloat(localStorage.getItem(KEY));
+  if (speeds.indexOf(saved) < 0) saved = 1;
+  var players = [];
+  document.querySelectorAll("audio.verse-audio").forEach(function (a) {
+    var wrap = document.createElement("div");
+    wrap.className = "verse-audio-wrap";
+    a.parentNode.insertBefore(wrap, a); wrap.appendChild(a);
+    var group = document.createElement("div");
+    group.className = "verse-speed"; group.setAttribute("role", "group"); group.setAttribute("aria-label", "Playback speed");
+    speeds.forEach(function (s) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = s + "×"; b.dataset.rate = s;
+      b.addEventListener("click", function () { localStorage.setItem(KEY, s); players.forEach(function (p) { p.set(s); }); });
+      group.appendChild(b);
+    });
+    function set(r) {
+      a.playbackRate = r;
+      group.querySelectorAll("button").forEach(function (b) {
+        var on = parseFloat(b.dataset.rate) === r; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+      });
+    }
+    players.push({ set: set });
+    a.addEventListener("loadedmetadata", function () { a.playbackRate = saved; });
+    a.addEventListener("play", function () { a.playbackRate = parseFloat(localStorage.getItem(KEY)) || 1; });
+    wrap.appendChild(group); set(saved);
+  });
+  /* Upanishads only: say that the recitation carries no Vedic accents. */
+  var first = document.querySelector(".verse-audio-wrap");
+  if (first && /-upanishad\//.test(location.pathname)) {
+    var note = document.createElement("div");
+    note.className = "verse-audio-note";
+    note.innerHTML = '<div class="lang-en">This recitation does not include Vedic accents (svaras); it is not traditional Vedic p\u0101\u1e6dha.</div>' +
+      '<div class="lang-mr" lang="mr">या पठणात वैदिक स्वर (उदात्त–अनुदात्त) नाहीत; हा पारंपरिक वैदिक पाठ नाही.</div>';
+    first.parentNode.insertBefore(note, first.nextSibling);
+  }
 })();
 </script>
 

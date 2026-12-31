@@ -121,6 +121,18 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
 @media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
 @media print{ .apphead,.pagenav,.notes-box,.notes-saved{display:none} }
 .wrap{overflow-wrap:anywhere}
+/* verse-audio inline */
+/* Verse audio player: native audio + a speed pill matching the page's .langset switch */
+.verse-audio-wrap{display:flex;align-items:center;gap:.7rem;margin:1rem 0 .2rem;flex-wrap:wrap;justify-content:center}
+.verse-audio-wrap audio{flex:1 1 220px;min-width:0;height:36px;accent-color:var(--accent)}
+.verse-speed{display:flex;gap:.15rem;background:var(--accent-soft);border-radius:20px;padding:.2rem;flex:none}
+.verse-speed button{border:0;background:transparent;border-radius:14px;padding:.25rem .65rem;font-size:.8rem;
+  cursor:pointer;color:var(--muted);font-family:inherit;line-height:1.4}
+.verse-speed button:hover{color:var(--accent)}
+.verse-speed button.on{background:var(--card);color:var(--accent);font-weight:bold;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.verse-speed button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.verse-audio-note{text-align:center;font-size:.76rem;line-height:1.5;color:var(--muted);margin:.1rem 0 .6rem}
+.verse-audio-note .lang-mr{margin-top:0}
 </style>
 </head>
 <body data-lang="both">
@@ -141,6 +153,7 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
 <div class="verse-block">
   <div class="deva verse-deva">बालः क्षणं रुदति रिङ्गति च क्षणेन<br>शूरः क्षिणोत्यरिगणान् क्षणमीक्षते गाः ।<br>बिभ्रत्क्षणक्षणविलक्षणलक्षणानि<br>लक्ष्मीपतिर्जयति नीलसरोरुहाक्षः ॥११॥</div>
   <div class="verse-iast">bālaḥ kṣaṇaṃ rudati riṅgati ca kṣaṇena śūraḥ kṣiṇotyarigaṇān kṣaṇamīkṣate gāḥ । bibhratkṣaṇakṣaṇavilakṣaṇalakṣaṇāni lakṣmīpatirjayati nīlasaroruhākṣaḥ</div>
+  <!-- verse-audio:start --><audio class="verse-audio" controls preload="none" src="../audio/VY_sarga-07_verse-11.m4a" type="audio/mp4"></audio><!-- verse-audio:end -->
   <div class="verse-vigraha"><div class="lbl">&#x0938;&#x0928;&#x094d;&#x0927;&#x093f;&#x0935;&#x093f;&#x0917;&#x094d;&#x0930;&#x0939; &middot; sandhi-vigraha (word by word)</div><div class="deva">बालः । क्षणम् । रुदति । रिङ्गति । च । क्षणेन । शूरः । क्षिणोति । अरि-गणान् । क्षणम् । ईक्षते । गाः । बिभ्रत् । क्षण-क्षण-विलक्षण-लक्षणानि । लक्ष्मीपतिः । जयति । नील-सरोरुह-अक्षः ।</div><div class="vig-iast">bālaḥ । kṣaṇam । rudati । riṅgati । ca । kṣaṇena । śūraḥ । kṣiṇoti । ari-gaṇān । kṣaṇam । īkṣate । gāḥ । bibhrat । kṣaṇa-kṣaṇa-vilakṣaṇa-lakṣaṇāni । lakṣmīpatiḥ । jayati । nīla-saroruha-akṣaḥ ।</div></div>
   <div class="verse-vigraha"><div class="lbl">&#x0938;&#x0902;&#x0927;&#x0940; &middot; sandhi notes</div><div class="deva">क्षिणोति + अरि = क्षिणोत्यरि (यण्) · क्षणम् + ईक्षते = क्षणमीक्षते · बिभ्रत् + क्षण = बिभ्रत्क्षण · लक्ष्मीपतिः + जयति = लक्ष्मीपतिर्जयति · सरोरुह + अक्षः = सरोरुहाक्षः</div></div>
   <div class="verse-vigraha"><div class="lbl">&#x0905;&#x0928;&#x094d;&#x0935;&#x092f;&#x0903; &middot; anvaya (prose word order)</div><div class="deva">(यः) क्षणं बालः (सन्) रुदति, क्षणेन रिङ्गति च, शूरः (सन्) अरिगणान् क्षिणोति, क्षणं गाः ईक्षते — क्षणक्षणविलक्षणलक्षणानि बिभ्रत् नीलसरोरुहाक्षः लक्ष्मीपतिः जयति ।</div></div>
@@ -277,6 +290,44 @@ h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
     var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
     if(b) applyLang(b.getAttribute('data-setlang'));
   });
+})();
+/* Adds a speed pill next to every .verse-audio player. Remembers the choice. */
+(function () {
+  var KEY = "verseAudioRate", speeds = [0.75, 1, 1.25];
+  var saved = parseFloat(localStorage.getItem(KEY));
+  if (speeds.indexOf(saved) < 0) saved = 1;
+  var players = [];
+  document.querySelectorAll("audio.verse-audio").forEach(function (a) {
+    var wrap = document.createElement("div");
+    wrap.className = "verse-audio-wrap";
+    a.parentNode.insertBefore(wrap, a); wrap.appendChild(a);
+    var group = document.createElement("div");
+    group.className = "verse-speed"; group.setAttribute("role", "group"); group.setAttribute("aria-label", "Playback speed");
+    speeds.forEach(function (s) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = s + "×"; b.dataset.rate = s;
+      b.addEventListener("click", function () { localStorage.setItem(KEY, s); players.forEach(function (p) { p.set(s); }); });
+      group.appendChild(b);
+    });
+    function set(r) {
+      a.playbackRate = r;
+      group.querySelectorAll("button").forEach(function (b) {
+        var on = parseFloat(b.dataset.rate) === r; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+      });
+    }
+    players.push({ set: set });
+    a.addEventListener("loadedmetadata", function () { a.playbackRate = saved; });
+    a.addEventListener("play", function () { a.playbackRate = parseFloat(localStorage.getItem(KEY)) || 1; });
+    wrap.appendChild(group); set(saved);
+  });
+  /* Upanishads only: say that the recitation carries no Vedic accents. */
+  var first = document.querySelector(".verse-audio-wrap");
+  if (first && /-upanishad\//.test(location.pathname)) {
+    var note = document.createElement("div");
+    note.className = "verse-audio-note";
+    note.innerHTML = '<div class="lang-en">This recitation does not include Vedic accents (svaras); it is not traditional Vedic p\u0101\u1e6dha.</div>' +
+      '<div class="lang-mr" lang="mr">या पठणात वैदिक स्वर (उदात्त–अनुदात्त) नाहीत; हा पारंपरिक वैदिक पाठ नाही.</div>';
+    first.parentNode.insertBefore(note, first.nextSibling);
+  }
 })();
 </script>
 
